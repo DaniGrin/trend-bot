@@ -109,3 +109,24 @@
 [2026-11-28 03:53:33]   [ls  ] holding 1, next rebalance in 11 days
 [2026-11-28 03:53:33]   [ls  ] realized $9781.38 (-2.19%) | mark-to-market $9786.90 (-2.13%) | 1 open | expR -0.392 over 7
 [2026-11-28 03:53:33] === tick done ===
+[2026-12-01 10:50:52] ========================================================================================================
+[2026-12-01 10:50:52] === TREND BOT | 20 assets | mom 250d | ER gate 50% | trail arms 1.0R gives 0.5R | 4 legs | rebal 10d ===
+[2026-12-01 10:51:03]   bar date 2026-11-30 | 20 assets priced | 12 trending enough to trade
+[2026-12-01 10:51:03]   [main] gate blocked 8/20 as too choppy: DIA, EEM, EFA, IWM, QQQ, SPY, XLF, XLV
+[2026-12-01 10:51:03]   [main] LONG  USO(+0.59), XLE(+0.26), SMH(+0.17), XLP(+0.09)
+[2026-12-01 10:51:03]   [main] ENTER SMH   LONG  @   449.220  R  85.161  qty     0.861  stop   364.059
+[2026-12-01 10:51:03]   [main] ENTER USO   LONG  @   137.470  R  14.668  qty     4.996  stop   122.802
+[2026-12-01 10:51:03]   [main] ENTER XLE   LONG  @    62.220  R   4.354  qty    16.830  stop    57.866
+[2026-12-01 10:51:03]   [main] realized $9771.43 (-2.29%) | mark-to-market $9752.36 (-2.48%) | 4 open | expR -1.000 over 3
+[2026-12-01 10:51:03]   [ls  ] gate blocked 8/20 as too choppy: DIA, EEM, EFA, IWM, QQQ, SPY, XLF, XLV
+[2026-12-01 10:51:03]   [ls  ] LONG  USO(+0.59), XLE(+0.26), SMH(+0.17), XLP(+0.09)
+[2026-12-01 10:51:03]   [ls  ] SHORT SLV(-0.38), FXI(-0.28), GLD(-0.23), TLT(-0.12)
+[2026-12-01 10:51:03]   [ls  ] ENTER GLD   SHORT @   332.150  R  24.215  qty     3.030  stop   356.365
+[2026-12-01 10:51:03]   [ls  ] ENTER FXI   SHORT @    31.780  R   1.538  qty    47.713  stop    33.318
+[2026-12-01 10:51:03]   [ls  ] ENTER SMH   LONG  @   449.220  R  85.161  qty     0.861  stop   364.059
+[2026-12-01 10:51:03]   [ls  ] ENTER TLT   SHORT @    81.510  R   2.433  qty    30.157  stop    83.943
+[2026-12-01 10:51:03]   [ls  ] ENTER USO   LONG  @   137.470  R  14.668  qty     5.001  stop   122.802
+[2026-12-01 10:51:03]   [ls  ] ENTER SLV   SHORT @    38.800  R   5.470  qty    13.410  stop    44.270
+[2026-12-01 10:51:03]   [ls  ] ENTER XLE   LONG  @    62.220  R   4.354  qty    16.847  stop    57.866
+[2026-12-01 10:51:03]   [ls  ] realized $9781.38 (-2.19%) | mark-to-market $9762.31 (-2.38%) | 8 open | expR -0.392 over 7
+[2026-12-01 10:51:03] === tick done ===
