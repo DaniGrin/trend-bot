@@ -152,3 +152,9 @@
 [2026-12-04 09:43:08]   [main] 2026-12-03 already processed - skipping
 [2026-12-04 09:43:08]   [ls  ] 2026-12-03 already processed - skipping
 [2026-12-04 09:43:08] === tick done ===
+[2026-12-04 11:02:14] ========================================================================================================
+[2026-12-04 11:02:14] === TREND BOT | 20 assets | mom 250d | ER gate 50% | trail arms 1.0R gives 0.5R | 4 legs | rebal 10d ===
+[2026-12-04 11:02:21]   bar date 2026-12-03 | 20 assets priced | 9 trending enough to trade
+[2026-12-04 11:02:21]   [main] 2026-12-03 already processed - skipping
+[2026-12-04 11:02:21]   [ls  ] 2026-12-03 already processed - skipping
+[2026-12-04 11:02:21] === tick done ===
