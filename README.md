@@ -129,3 +129,10 @@ python trend_paper.py --dry      # rank and report, trade nothing
 python trend_paper.py --once     # one daily tick
 python trend_paper.py --reset    # wipe both accounts back to $10,000
 ```
+
+## Fix log
+
+
+**2026-12-04: (1) the first bar after entry is now checked against the stop. (2) A stop never fills better than the bar's open.** A position opened on a run day recorded that day as its start and skipped the bar dated on it, which is the first bar after the entry price. Each position now carries its own watermark, and positions written before this fix get a one-time check of exactly that bar against their initial stop. On the live accounts that check found no stop that had been missed.
+
+Trading rules are unchanged. Accounts were not reset and history was not rewritten: results recorded **before** 2026-12-04 carry this assumption, so judge the strategy on what follows.

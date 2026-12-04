@@ -118,8 +118,9 @@ def fetch(tkr, rng="5y", tries=3):
                 c = q["close"][i]
                 k = (adj[i] / c) if (adj and adj[i]) else 1.0     # back-adjust dividends
                 idx.append(pd.Timestamp(datetime.date.fromtimestamp(ts)))
-                rows.append((q["high"][i] * k, q["low"][i] * k, c * k))
-            return pd.DataFrame(rows, index=idx, columns=["high", "low", "close"])
+                o = q["open"][i] if q["open"][i] is not None else c
+                rows.append((o * k, q["high"][i] * k, q["low"][i] * k, c * k))
+            return pd.DataFrame(rows, index=idx, columns=["open", "high", "low", "close"])
         except Exception as e:
             last = e
             time.sleep(1.5 * (attempt + 1))
@@ -175,10 +176,11 @@ def close_pos(s, t, px, reason, arm):
            s["equity"], s["wins"], s["trades"]))
 
 
-def open_pos(s, t, side, px, R, arm):
+def open_pos(s, t, side, px, R, arm, bar_date):
     qty = (s["equity"] * RISK) / R
     s["pos"][t] = {"side": side, "entry": px, "R": R, "qty": qty, "peak": 0.0,
-                   "stop": px - side * R, "opened": time.strftime("%Y-%m-%d")}
+                   "stop": px - side * R, "opened": time.strftime("%Y-%m-%d"),
+                   "checked": bar_date}        # entry is this bar's close: stops start on the NEXT bar
     log("  [%-4s] ENTER %-5s %-5s @ %9.3f  R %7.3f  qty %9.3f  stop %9.3f"
         % (arm, t, "LONG" if side == 1 else "SHORT", px, R, qty, px - side * R))
 
@@ -189,29 +191,54 @@ def walk_bars(s, data, arm):
     The trail arms at +1R and trails 0.5R behind the peak - continuously. This is the whole
     point of the rewrite: the old rule ignored everything below +2R and then handed back 2R.
     """
-    last = s["last_day"]
     for t in list(s["pos"]):
         if t not in data:
             continue
         p = s["pos"][t]
         d = data[t]["bars"]
+        if "checked" not in p and not catch_up_first_bar(s, t, p, d, arm):
+            continue                                              # the position was stopped out by the catch-up
         for ts, row in d.iterrows():
             day = str(ts.date())
-            if day <= last or day <= p["opened"]:
+            if day <= p["checked"]:
                 continue
-            hi, lo = float(row.high), float(row.low)
-            if p["side"] == 1:
-                if lo <= p["stop"]:
-                    close_pos(s, t, p["stop"], "stop", arm)
-                    break
-                p["peak"] = max(p["peak"], (hi - p["entry"]) / p["R"])
-            else:
-                if hi >= p["stop"]:
-                    close_pos(s, t, p["stop"], "stop", arm)
-                    break
-                p["peak"] = max(p["peak"], (p["entry"] - lo) / p["R"])
-            if p["peak"] >= ARM_AT:
-                p["stop"] = p["entry"] + p["side"] * (p["peak"] - GIVE_BACK) * p["R"]
+            p["checked"] = day
+            if not check_bar(s, t, p, row, arm):
+                break
+
+
+def check_bar(s, t, p, row, arm):
+    """One closed daily bar against one open position. False when the position was stopped out."""
+    op, hi, lo = float(row.open), float(row.high), float(row.low)
+    if p["side"] == 1:
+        if lo <= p["stop"]:
+            close_pos(s, t, min(p["stop"], op), "stop", arm)       # a stop cannot fill better than the open
+            return False
+        p["peak"] = max(p["peak"], (hi - p["entry"]) / p["R"])
+    else:
+        if hi >= p["stop"]:
+            close_pos(s, t, max(p["stop"], op), "stop", arm)
+            return False
+        p["peak"] = max(p["peak"], (p["entry"] - lo) / p["R"])
+    if p["peak"] >= ARM_AT:
+        p["stop"] = p["entry"] + p["side"] * (p["peak"] - GIVE_BACK) * p["R"]
+    return True
+
+
+def catch_up_first_bar(s, t, p, d, arm):
+    """One-time migration for positions written before 2026-12-04. They skipped the first bar after entry
+    (the bar dated on the run day). Check exactly that bar against the INITIAL stop, which is the stop that
+    was live then, and from here on follow the per-position watermark."""
+    p["checked"] = max(p["opened"], s["last_day"])                # every later bar was already processed
+    first = [ts for ts in d.index if str(ts.date()) == p["opened"]]
+    if first and str(first[0].date()) <= s["last_day"]:
+        live = p["stop"]
+        p["stop"] = p["entry"] - p["side"] * p["R"]
+        ok = check_bar(s, t, p, d.loc[first[0]], arm)
+        if ok:
+            p["stop"] = max(live, p["stop"]) if p["side"] == 1 else min(live, p["stop"])
+        return ok
+    return True
 
 
 def rank(data, shorts):
@@ -254,7 +281,7 @@ def rebalance(s, data, arm, shorts):
         R = ATR_MULT * data[t]["atr"]
         if R <= 0:
             continue
-        open_pos(s, t, 1 if t in longs else -1, data[t]["close"], R, arm)
+        open_pos(s, t, 1 if t in longs else -1, data[t]["close"], R, arm, data[t]["date"])
 
 
 def mark(s, data):
