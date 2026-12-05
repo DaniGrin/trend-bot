@@ -158,3 +158,11 @@
 [2026-12-04 11:02:21]   [main] 2026-12-03 already processed - skipping
 [2026-12-04 11:02:21]   [ls  ] 2026-12-03 already processed - skipping
 [2026-12-04 11:02:21] === tick done ===
+[2026-12-05 03:38:27] ========================================================================================================
+[2026-12-05 03:38:27] === TREND BOT | 20 assets | mom 250d | ER gate 50% | trail arms 1.0R gives 0.5R | 4 legs | rebal 10d ===
+[2026-12-05 03:38:37]   bar date 2026-12-04 | 20 assets priced | 7 trending enough to trade
+[2026-12-05 03:38:37]   [main] holding 4, next rebalance in 7 days
+[2026-12-05 03:38:37]   [main] realized $9771.43 (-2.29%) | mark-to-market $9785.85 (-2.14%) | 4 open | expR -1.000 over 3
+[2026-12-05 03:38:37]   [ls  ] holding 8, next rebalance in 7 days
+[2026-12-05 03:38:37]   [ls  ] realized $9781.38 (-2.19%) | mark-to-market $9776.45 (-2.24%) | 8 open | expR -0.392 over 7
+[2026-12-05 03:38:37] === tick done ===
