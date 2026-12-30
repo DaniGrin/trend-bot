@@ -309,3 +309,11 @@
 [2026-12-29 04:12:48]   [ls  ] holding 5, next rebalance in 3 days
 [2026-12-29 04:12:48]   [ls  ] realized $9458.84 (-5.41%) | mark-to-market $9478.44 (-5.22%) | 5 open | expR -0.499 over 14
 [2026-12-29 04:12:48] === tick done ===
+[2026-12-30 02:40:12] ========================================================================================================
+[2026-12-30 02:40:12] === TREND BOT | 20 assets | mom 250d | ER gate 50% | trail arms 1.0R gives 0.5R | 4 legs | rebal 10d ===
+[2026-12-30 02:40:22]   bar date 2026-12-29 | 20 assets priced | 6 trending enough to trade
+[2026-12-30 02:40:22]   [main] holding 3, next rebalance in 2 days
+[2026-12-30 02:40:22]   [main] realized $9521.61 (-4.78%) | mark-to-market $9580.09 (-4.20%) | 3 open | expR -1.051 over 6
+[2026-12-30 02:40:22]   [ls  ] holding 5, next rebalance in 2 days
+[2026-12-30 02:40:22]   [ls  ] realized $9458.84 (-5.41%) | mark-to-market $9483.41 (-5.17%) | 5 open | expR -0.499 over 14
+[2026-12-30 02:40:22] === tick done ===
