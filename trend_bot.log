@@ -333,3 +333,9 @@
 [2027-01-01 02:42:47]   [ls  ] only 1 assets pass the regime gate - staying flat
 [2027-01-01 02:42:47]   [ls  ] realized $9458.84 (-5.41%) | mark-to-market $9497.88 (-5.02%) | 5 open | expR -0.499 over 14
 [2027-01-01 02:42:47] === tick done ===
+[2027-01-02 02:40:42] ========================================================================================================
+[2027-01-02 02:40:42] === TREND BOT | 20 assets | mom 250d | ER gate 50% | trail arms 1.0R gives 0.5R | 4 legs | rebal 10d ===
+[2027-01-02 02:40:50]   bar date 2026-12-31 | 20 assets priced | 1 trending enough to trade
+[2027-01-02 02:40:50]   [main] 2026-12-31 already processed - skipping
+[2027-01-02 02:40:50]   [ls  ] 2026-12-31 already processed - skipping
+[2027-01-02 02:40:50] === tick done ===
